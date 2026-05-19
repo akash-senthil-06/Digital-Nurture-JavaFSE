@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selector Demo - Community Events</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      margin: 24px;
+      background: #f2efe9;
+    }
+
+    #welcomeBanner {
+      background: linear-gradient(135deg, #3c7a89, #235b6b);
+      color: #fefcf5;
+      padding: 40px 30px;
+      border-radius: 14px;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+
+    #welcomeBanner h1 {
+      font-size: 2.6rem;
+      margin: 0 0 8px 0;
+      letter-spacing: 1px;
+    }
+
+    #welcomeBanner p {
+      font-size: 1.15rem;
+      margin: 0;
+      opacity: 0.92;
+    }
+
+    .highlight {
+      background: #f7eac6;
+      padding: 12px 20px;
+      border-left: 5px solid #c2943a;
+      border-radius: 6px;
+      margin: 18px 0;
+      font-weight: 600;
+      color: #4e3d1a;
+    }
+
+    .highlight code {
+      background: #e7d7a8;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .info-card {
+      background: white;
+      padding: 22px;
+      border-radius: 10px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+      margin: 20px 0;
+    }
+
+    .info-card h2 {
+      color: #235b6b;
+      margin-top: 0;
+    }
+
+    .demo-note {
+      color: #4f6b76;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="welcomeBanner">
+    <h1>Community Event Portal</h1>
+    <p>Where local happenings come to life &mdash; join, share, celebrate.</p>
+  </div>
+
+  <div class="info-card">
+    <h2>About This Page</h2>
+    <p>This page demonstrates the use of <strong>ID (<code>#welcomeBanner</code>)</strong> and <strong>class (<code>.highlight</code>)</strong> CSS selectors.</p>
+
+    <div class="highlight">
+      &#9733; Tip: The <code>#welcomeBanner</code> ID styles the top banner, while <code>.highlight</code> class can be reused anywhere to draw attention.
+    </div>
+
+    <p class="demo-note">Try inspecting the elements in your browser's devtools to see how each selector is applied.</p>
+  </div>
+
+  <div class="info-card">
+    <h2>Upcoming Feature</h2>
+    <div class="highlight">
+      &#9733; Next event: "Jazz Night Under the Stars" on June 20th. Reserve your spot early!
+    </div>
+    <p class="demo-note">The <code>.highlight</code> class is used twice on this page &mdash; once for a tip and once for this announcement.</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Event Portal - Navigation Demo</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f7f6;
+      color: #1f2d3a;
+    }
+    .top-bar {
+      background: #2b5f6b;
+      padding: 14px 0;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .top-bar a {
+      color: #f7f1e6;
+      padding: 10px 22px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .top-bar a:hover {
+      background: #1f4852;
+      border-radius: 6px;
+    }
+    section {
+      max-width: 780px;
+      margin: 30px auto;
+      padding: 30px 25px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+    section h2 {
+      color: #2b5f6b;
+      border-bottom: 2px solid #c5d9de;
+      padding-bottom: 8px;
+    }
+    section p {
+      line-height: 1.7;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #2b5f6b;
+      font-weight: 600;
+    }
+    .bottom-foot {
+      text-align: center;
+      padding: 20px;
+      color: #6e7e88;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-bar">
+    <a href="#homeSegment">Home</a>
+    <a href="#eventList">Events</a>
+    <a href="#reachUs">Contact</a>
+    <a href="#guideInfo">Help</a>
+  </nav>
+
+  <main>
+    <section id="homeSegment">
+      <h2>Home Base</h2>
+      <p>Welcome to our community event portal. Browse upcoming events, find contact details, or check the help section to learn how everything works. Use the sticky nav above to jump around.</p>
+      <p>This page demonstrates anchor-based navigation across sections using the <code>id</code> attribute.</p>
+    </section>
+
+    <section id="eventList">
+      <h2>Upcoming Gatherings</h2>
+      <p><strong>Art in the Park</strong> &mdash; June 12, 2026 at Riverside Gardens.</p>
+      <p><strong>Code &amp; Coffee</strong> &mdash; June 18, 2026 at Downtown Library.</p>
+      <p><strong>Sunset Yoga</strong> &mdash; Every Wednesday at Harbor Pier.</p>
+      <p><strong>Food Truck Fest</strong> &mdash; July 4&ndash;6 at Central Plaza.</p>
+      <a class="back-link" href="#">&larr; Back to top</a>
+    </section>
+
+    <section id="reachUs">
+      <h2>Get in Touch</h2>
+      <p>Email us at <strong>hello@cityevents.local</strong> or call <strong>(555) 123-4567</strong>.</p>
+      <p>Our office is at 42 Oak Street, Suite 200, open Mon&ndash;Fri 9 AM&ndash;6 PM.</p>
+      <a class="back-link" href="#">&larr; Back to top</a>
+    </section>
+
+    <section id="guideInfo">
+      <h2>Help &amp; Guide</h2>
+      <p>Need help navigating? Each link in the top bar scrolls smoothly to its matching section. Use the "Back to top" links to return to the top of the page. If you're having trouble, reach out via the contact section.</p>
+      <a class="back-link" href="#">&larr; Back to top</a>
+    </section>
+  </main>
+
+  <footer class="bottom-foot">
+    <p>&copy; 2026 Community Event Portal &mdash; Anchor nav demo.</p>
+  </footer>
+
+</body>
+</html>

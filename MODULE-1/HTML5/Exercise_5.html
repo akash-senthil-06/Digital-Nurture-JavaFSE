@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - Event Registration</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #eef3f0;
+      margin: 0;
+      padding: 30px;
+      display: flex;
+      justify-content: center;
+    }
+    .reg-card {
+      background: white;
+      max-width: 520px;
+      width: 100%;
+      padding: 32px 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .reg-card h1 {
+      color: #265c6b;
+      margin: 0 0 6px 0;
+      font-size: 1.8rem;
+    }
+    .reg-card .tagline {
+      color: #5f7a84;
+      margin: 0 0 22px 0;
+    }
+    .field-group {
+      margin-bottom: 18px;
+    }
+    .field-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #1f3e47;
+    }
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd7dc;
+      border-radius: 7px;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: border 0.2s;
+    }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: #3f8b9c;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(63,139,156,0.15);
+    }
+    .field-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .btn-submit {
+      background: #265c6b;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-submit:hover {
+      background: #1b4855;
+    }
+    .success-msg {
+      display: none;
+      background: #dff0d8;
+      color: #2d6a3b;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 18px;
+      border: 1px solid #b8dbb0;
+      font-weight: 600;
+    }
+    .success-msg.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="reg-card">
+    <h1>Register for an Event</h1>
+    <p class="tagline">Fill in the details below and we'll save your spot.</p>
+
+    <form id="regForm">
+      <div class="field-group">
+        <label for="attendeeName">Full Name</label>
+        <input type="text" id="attendeeName" placeholder="e.g. Jamie Rivera" required>
+      </div>
+
+      <div class="field-group">
+        <label for="emailAddr">Email Address</label>
+        <input type="email" id="emailAddr" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field-group">
+        <label for="eventDate">Preferred Date</label>
+        <input type="date" id="eventDate" required>
+      </div>
+
+      <div class="field-group">
+        <label for="sessionChoice">Session Type</label>
+        <select id="sessionChoice">
+          <option value="">-- Choose --</option>
+          <option value="workshop">Hands-on Workshop</option>
+          <option value="talk">Keynote Talk</option>
+          <option value="panel">Panel Discussion</option>
+          <option value="networking">Networking Hour</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="extraNotes">Special Requests</label>
+        <textarea id="extraNotes" placeholder="Any accommodations or questions..."></textarea>
+      </div>
+
+      <button type="button" class="btn-submit" id="regBtn">Confirm Registration</button>
+    </form>
+
+    <div id="confirmBanner" class="success-msg">
+      &#10003; You're all set! A confirmation email will be sent shortly.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const button = document.getElementById('regBtn');
+      const banner = document.getElementById('confirmBanner');
+
+      function handleRegister() {
+        const name = document.getElementById('attendeeName').value.trim();
+        const email = document.getElementById('emailAddr').value.trim();
+        if (!name || !email) {
+          alert('Please enter both name and email before submitting.');
+          return;
+        }
+        banner.classList.add('show');
+        setTimeout(() => {
+          banner.classList.remove('show');
+        }, 5000);
+      }
+
+      button.addEventListener('click', handleRegister);
+    })();
+  </script>
+
+</body>
+</html>

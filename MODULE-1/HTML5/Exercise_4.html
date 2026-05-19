@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Gallery - Table Layout</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background: #f8f5ef;
+      margin: 30px;
+      text-align: center;
+    }
+    h1 {
+      color: #4a3b2c;
+      margin-bottom: 6px;
+    }
+    .sub-desc {
+      color: #7a6b5a;
+      margin-bottom: 28px;
+    }
+    .gallery-table {
+      margin: 0 auto;
+      border-collapse: separate;
+      border-spacing: 16px;
+    }
+    .gallery-table td {
+      background: white;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .gallery-table img {
+      display: block;
+      border-radius: 6px;
+    }
+    .img-label {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #4a3b2c;
+      font-size: 0.95rem;
+    }
+    .foot-note {
+      margin-top: 30px;
+      color: #8b7b6a;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Event Snapshot Gallery</h1>
+  <p class="sub-desc">A peek at past gatherings using a clean table layout (2 rows &times; 3 columns)</p>
+
+  <table class="gallery-table">
+    <tr>
+      <td>
+        <img src="https://picsum.photos/id/1025/200/150" alt="Event 1">
+        <div class="img-label">Summer Fair</div>
+      </td>
+      <td>
+        <img src="https://picsum.photos/id/1069/200/150" alt="Event 2">
+        <div class="img-label">Art Walk</div>
+      </td>
+      <td>
+        <img src="https://picsum.photos/id/1074/200/150" alt="Event 3">
+        <div class="img-label">Music Fest</div>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <img src="https://picsum.photos/id/1084/200/150" alt="Event 4">
+        <div class="img-label">Food Expo</div>
+      </td>
+      <td>
+        <img src="https://picsum.photos/id/40/200/150" alt="Event 5">
+        <div class="img-label">Book Club</div>
+      </td>
+      <td>
+        <img src="https://picsum.photos/id/237/200/150" alt="Event 6">
+        <div class="img-label">Yoga Retreat</div>
+      </td>
+    </tr>
+  </table>
+
+  <p class="foot-note">Click on images to view full size &mdash; real event photos shown.</p>
+
+</body>
+</html>
