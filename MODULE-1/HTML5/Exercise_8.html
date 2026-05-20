@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Preferences - Storage Demo</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #ece9e0;
+      margin: 30px;
+    }
+    .pref-panel {
+      max-width: 500px;
+      margin: 0 auto;
+      background: white;
+      padding: 28px 30px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    }
+    .pref-panel h1 {
+      color: #415a4b;
+      margin-top: 0;
+      font-size: 1.6rem;
+    }
+    .pref-panel p {
+      color: #5b7264;
+    }
+    .pref-group {
+      margin: 14px 0;
+    }
+    .pref-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #2a4033;
+    }
+    .pref-group input,
+    .pref-group select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd4c6;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 10px;
+    }
+    .pref-btn {
+      background: #415a4b;
+      color: white;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .pref-btn:hover {
+      background: #2f4437;
+    }
+    .pref-btn.alert {
+      background: #a04638;
+    }
+    .pref-btn.alert:hover {
+      background: #7f3025;
+    }
+    .status-area {
+      background: #f0f3ed;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #2a4033;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body onload="loadUserPrefs()">
+
+  <div class="pref-panel">
+    <h1>&#9881; Dashboard Preferences</h1>
+    <p>Your choices are saved automatically. They'll be restored next time you visit.</p>
+
+    <div class="pref-group">
+      <label for="nicknameField">Display Name</label>
+      <input type="text" id="nicknameField" placeholder="e.g. Alex">
+    </div>
+
+    <div class="pref-group">
+      <label for="themeSelect">Color Theme</label>
+      <select id="themeSelect">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+        <option value="sepia">Sepia</option>
+      </select>
+    </div>
+
+    <div class="pref-group">
+      <label for="reminderToggle">Reminder Interval (minutes)</label>
+      <input type="number" id="reminderToggle" value="15" min="5" max="120">
+    </div>
+
+    <div class="btn-row">
+      <button class="pref-btn" id="storeBtn">Save Preferences</button>
+      <button class="pref-btn alert" id="clearBtn">Clear All Data</button>
+    </div>
+
+    <div id="prefStatus" class="status-area">Ready. Loaded from storage if available.</div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'myEventPrefs_v2';
+
+    function loadUserPrefs() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) {
+          // fallback to sessionStorage
+          const sessionSaved = sessionStorage.getItem(STORAGE_KEY);
+          if (sessionSaved) {
+            applyPrefs(JSON.parse(sessionSaved));
+            document.getElementById('prefStatus').textContent = 'Session preferences restored.';
+          }
+          return;
+        }
+        applyPrefs(JSON.parse(saved));
+        document.getElementById('prefStatus').textContent = 'Loaded from local storage.';
+      } catch (e) {
+        document.getElementById('prefStatus').textContent = 'Could not load preferences.';
+      }
+    }
+
+    function applyPrefs(data) {
+      document.getElementById('nicknameField').value = data.nickname || '';
+      document.getElementById('themeSelect').value = data.theme || 'light';
+      document.getElementById('reminderToggle').value = data.reminder || 15;
+    }
+
+    function gatherPrefs() {
+      return {
+        nickname: document.getElementById('nicknameField').value.trim(),
+        theme: document.getElementById('themeSelect').value,
+        reminder: parseInt(document.getElementById('reminderToggle').value, 10) || 15
+      };
+    }
+
+    document.getElementById('storeBtn').addEventListener('click', function() {
+      const data = gatherPrefs();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        document.getElementById('prefStatus').textContent = '✓ Saved to both localStorage and sessionStorage.';
+      } catch (e) {
+        document.getElementById('prefStatus').textContent = '✗ Storage failed (maybe full?).';
+      }
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', function() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        sessionStorage.removeItem(STORAGE_KEY);
+        document.getElementById('prefStatus').textContent = 'Cleared all stored preferences.';
+      } catch (e) {
+        document.getElementById('prefStatus').textContent = 'Error during clear.';
+      }
+    });
+  </script>
+
+</body>
+</html>

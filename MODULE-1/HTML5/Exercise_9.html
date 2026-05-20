@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find My Spot - Geolocation Demo</title>
+  <style>
+    body {
+      font-family: 'Trebuchet MS', sans-serif;
+      background: #e5ede9;
+      margin: 30px;
+    }
+    .geo-panel {
+      max-width: 540px;
+      margin: 0 auto;
+      background: white;
+      padding: 28px 30px;
+      border-radius: 14px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+      text-align: center;
+    }
+    .geo-panel h1 {
+      color: #346d5a;
+      margin-top: 0;
+    }
+    .geo-panel p {
+      color: #557669;
+    }
+    .locate-btn {
+      background: #346d5a;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .locate-btn:hover {
+      background: #255545;
+    }
+    .coord-display {
+      margin-top: 22px;
+      background: #f0f7f2;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .coord-display .label {
+      font-weight: 700;
+      color: #346d5a;
+    }
+    .coord-display .value {
+      font-family: 'Courier New', monospace;
+      font-size: 1.15rem;
+      margin-top: 4px;
+    }
+    .error-box {
+      color: #a13d2b;
+      font-weight: 600;
+      margin-top: 12px;
+    }
+    .hint {
+      font-size: 0.85rem;
+      color: #708f81;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="geo-panel">
+    <h1>&#127758; Where Are You?</h1>
+    <p>Click the button to grab your current GPS coordinates.</p>
+
+    <button class="locate-btn" id="findMeBtn">Find My Location</button>
+
+    <div id="locationBox" class="coord-display">
+      <span class="label">Coordinates will appear here</span>
+    </div>
+
+    <div id="geoError" class="error-box"></div>
+    <div class="hint">Uses <code>enableHighAccuracy: true</code> for best results.</div>
+  </div>
+
+  <script>
+    (function() {
+      const btn = document.getElementById('findMeBtn');
+      const locBox = document.getElementById('locationBox');
+      const errBox = document.getElementById('geoError');
+
+      function showCoords(position) {
+        const lat = position.coords.latitude.toFixed(6);
+        const lng = position.coords.longitude.toFixed(6);
+        locBox.innerHTML = '<span class="label">Latitude / Longitude</span>' +
+          '<span class="value">' + lat + ' , ' + lng + '</span>' +
+          '<span style="font-size:0.85rem;color:#557669;margin-top:6px;">' +
+          'Accuracy: ' + Math.round(position.coords.accuracy) + ' meters</span>';
+        errBox.textContent = '';
+      }
+
+      function handleGeoError(err) {
+        let msg = '';
+        switch (err.code) {
+          case 1: msg = 'Permission denied. Please allow location access.'; break;
+          case 2: msg = 'Position unavailable. Try again later.'; break;
+          case 3: msg = 'Request timed out. Check your connection.'; break;
+          default: msg = 'An unknown error occurred.';
+        }
+        errBox.textContent = '⚠ ' + msg;
+        locBox.innerHTML = '<span class="label">Could not get location</span>';
+      }
+
+      btn.addEventListener('click', function() {
+        if (!navigator.geolocation) {
+          errBox.textContent = '⚠ Geolocation is not supported by your browser.';
+          return;
+        }
+
+        locBox.innerHTML = '<span class="label">Fetching location...</span>';
+        errBox.textContent = '';
+
+        navigator.geolocation.getCurrentPosition(showCoords, handleGeoError, {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

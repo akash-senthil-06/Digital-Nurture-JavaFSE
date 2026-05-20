@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug Demo - Console Tools</title>
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #1e2b2b;
+      color: #d9e6d9;
+      margin: 30px;
+    }
+    .debug-wrap {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #263838;
+      padding: 28px 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .debug-wrap h1 {
+      color: #9fd3b0;
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+    .debug-wrap p {
+      color: #a7bfb5;
+    }
+    .btn-debug {
+      background: #3b6b5e;
+      color: #eafff0;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+    .btn-debug:hover {
+      background: #2d554a;
+    }
+    .output-area {
+      background: #1a2626;
+      border: 1px solid #3d5a54;
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      min-height: 80px;
+      color: #bcd9cb;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #6d8c80;
+      margin-top: 14px;
+    }
+    .hint kbd {
+      background: #3b5a50;
+      padding: 1px 6px;
+      border-radius: 3px;
+      color: #d1f0dc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="debug-wrap">
+    <h1>&#128295; Console Debug Lab</h1>
+    <p>Open your browser's DevTools (F12) and watch the Console tab.</p>
+
+    <button class="btn-debug" id="testRunnerBtn">Run Test Suite</button>
+
+    <div id="consoleOutput" class="output-area">Results will appear here after you click the button.</div>
+
+    <div class="hint">
+      <kbd>F12</kbd> &rarr; Console tab &rarr; click "Run Test Suite" above.
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const testBtn = document.getElementById('testRunnerBtn');
+      const outputPanel = document.getElementById('consoleOutput');
+
+      function logToPanel(msg) {
+        outputPanel.textContent += msg + '\n';
+      }
+
+      function clearPanel() {
+        outputPanel.textContent = '';
+      }
+
+      function runDiagnostics() {
+        clearPanel();
+
+        console.log('=== Debug Suite Started ===');
+        logToPanel('=== Debug Suite Started ===');
+
+        // a few variables to inspect
+        const eventTitle = 'Summer Music Fest';
+        const ticketPrice = 45;
+        const discountRate = 0.15;
+        const isActive = true;
+        const attendees = ['Zara', 'Miles', 'Priya', 'Jordan'];
+        const venue = null;
+        let tempValue;
+
+        console.log('Event:', eventTitle, '| Price:', ticketPrice);
+        logToPanel('Event: ' + eventTitle + ' | Price: $' + ticketPrice);
+
+        const discounted = ticketPrice - (ticketPrice * discountRate);
+        console.log('Discounted price:', discounted);
+        logToPanel('After 15% discount: $' + discounted.toFixed(2));
+
+        console.log('Attendee list:', attendees);
+        logToPanel('Attendees: ' + attendees.join(', '));
+
+        console.log('Is active?', isActive);
+        logToPanel('Active status: ' + isActive);
+
+        console.log('Venue:', venue);
+        logToPanel('Venue: ' + venue);
+
+        console.log('Temp value:', tempValue);
+        logToPanel('Temp value: ' + tempValue);
+
+        // table test
+        const inventory = [
+          { item: 'Tickets', qty: 120 },
+          { item: 'Posters', qty: 55 },
+          { item: 'Stickers', qty: 200 }
+        ];
+        console.table(inventory);
+        logToPanel('Inventory table printed to console.');
+
+        // group test
+        console.group('Order Summary');
+        console.log('Subtotal:', ticketPrice);
+        console.log('Discount:', discountRate * 100 + '%');
+        console.log('Total:', discounted);
+        console.groupEnd();
+        logToPanel('Order summary group logged.');
+
+        console.warn('This is a sample warning — not a real issue.');
+        logToPanel('[WARN] Sample warning logged.');
+
+        console.error('This is a sample error for demonstration.');
+        logToPanel('[ERROR] Sample error logged.');
+
+        console.log('=== Debug Suite Complete ===');
+        logToPanel('=== Debug Suite Complete ===');
+      }
+
+      testBtn.addEventListener('click', runDiagnostics);
+    })();
+  </script>
+
+</body>
+</html>

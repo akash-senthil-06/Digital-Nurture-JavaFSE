@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Portal - Event Handling Demo</title>
+  <style>
+    body {
+      font-family: 'Calibri', sans-serif;
+      background: #f5f3ed;
+      margin: 24px;
+    }
+    .demo-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      background: white;
+      padding: 28px 30px;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .demo-wrapper h1 {
+      color: #2f5b63;
+      margin-top: 0;
+    }
+    .event-card {
+      background: #faf8f4;
+      border: 1px solid #dce4e0;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+    }
+    .event-card h3 {
+      margin: 0 0 8px 0;
+      color: #2f5b63;
+    }
+    label {
+      display: inline-block;
+      min-width: 120px;
+      font-weight: 600;
+      color: #2b4149;
+    }
+    input, select {
+      padding: 7px 10px;
+      border: 1px solid #cbd7d1;
+      border-radius: 5px;
+      font-size: 0.95rem;
+    }
+    .btn-action {
+      background: #2f5b63;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-action:hover {
+      background: #21474e;
+    }
+    .gallery-img {
+      width: 180px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+      border: 2px solid transparent;
+    }
+    .gallery-img.enlarged {
+      transform: scale(1.5);
+      border-color: #2f5b63;
+    }
+    .feedback-area {
+      background: #eef4f1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0;
+      font-size: 0.95rem;
+      color: #1c3b42;
+      min-height: 22px;
+    }
+    .char-count {
+      font-size: 0.85rem;
+      color: #587780;
+    }
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-wrapper">
+    <h1>Interactive Event Dashboard</h1>
+    <p>Try out each control to see different event handlers in action.</p>
+
+    <!-- onblur: phone validation -->
+    <div class="event-card">
+      <h3>&#128222; Phone Check (onblur)</h3>
+      <label for="phoneInput">Phone Number:</label>
+      <input type="text" id="phoneInput" placeholder="e.g. 555-123-4567">
+      <div id="phoneStatus" class="feedback-area">Enter a phone number and click elsewhere.</div>
+    </div>
+
+    <!-- onchange: show fee -->
+    <div class="event-card">
+      <h3>&#128176; Ticket Tier (onchange)</h3>
+      <label for="tierSelect">Select Tier:</label>
+      <select id="tierSelect">
+        <option value="0">-- Choose --</option>
+        <option value="10">General - $10</option>
+        <option value="25">VIP - $25</option>
+        <option value="50">Premium - $50</option>
+      </select>
+      <div id="feeDisplay" class="feedback-area">Pick a tier to see the fee.</div>
+    </div>
+
+    <!-- onclick: submit -->
+    <div class="event-card">
+      <h3>&#128233; RSVP Now (onclick)</h3>
+      <button class="btn-action" id="rsvpBtn">Send RSVP</button>
+      <div id="rsvpStatus" class="feedback-area">Click the button to RSVP.</div>
+    </div>
+
+    <!-- ondblclick: enlarge image -->
+    <div class="event-card">
+      <h3>&#128247; Double-Click Image (ondblclick)</h3>
+      <img
+        id="demoPic"
+        class="gallery-img"
+        src="https://picsum.photos/id/1024/200/150"
+        alt="Double-click to enlarge"
+      >
+      <div id="imgStatus" class="feedback-area">Double-click the image to toggle zoom.</div>
+    </div>
+
+    <!-- onkeyup: character counter -->
+    <div class="event-card">
+      <h3>&#9997; Bio Counter (onkeyup)</h3>
+      <label for="bioField">Your Bio:</label>
+      <input type="text" id="bioField" placeholder="Write something..." maxlength="50">
+      <span id="counterDisplay" class="char-count">0 / 50</span>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // onblur - phone validation
+      const phoneInp = document.getElementById('phoneInput');
+      const phoneStatus = document.getElementById('phoneStatus');
+
+      phoneInp.addEventListener('blur', function() {
+        const val = this.value.replace(/[\s\-\(\)]/g, '');
+        if (val.length >= 7 && /^\d+$/.test(val)) {
+          phoneStatus.textContent = '✓ Phone number looks valid.';
+          phoneStatus.style.color = '#2d6a3b';
+        } else {
+          phoneStatus.textContent = '✗ Please enter at least 7 digits (digits, dashes, spaces ok).';
+          phoneStatus.style.color = '#a13d2b';
+        }
+      });
+
+      // onchange - show fee
+      const tierSel = document.getElementById('tierSelect');
+      const feeDisplay = document.getElementById('feeDisplay');
+
+      tierSel.addEventListener('change', function() {
+        const val = parseInt(this.value, 10);
+        if (val === 0) {
+          feeDisplay.textContent = 'No tier selected yet.';
+        } else {
+          feeDisplay.textContent = 'Fee: $' + val + '.00 — Great choice!';
+        }
+      });
+
+      // onclick - submit RSVP
+      const rsvpBtn = document.getElementById('rsvpBtn');
+      const rsvpStatus = document.getElementById('rsvpStatus');
+
+      rsvpBtn.addEventListener('click', function() {
+        rsvpStatus.textContent = '✓ RSVP sent! We saved your spot.';
+        rsvpStatus.style.color = '#2d6a3b';
+        setTimeout(() => {
+          rsvpStatus.textContent = 'Click the button to RSVP.';
+          rsvpStatus.style.color = '#1c3b42';
+        }, 3000);
+      });
+
+      // ondblclick - enlarge image
+      const demoPic = document.getElementById('demoPic');
+      const imgStatus = document.getElementById('imgStatus');
+
+      demoPic.addEventListener('dblclick', function() {
+        this.classList.toggle('enlarged');
+        imgStatus.textContent = this.classList.contains('enlarged')
+          ? '🔍 Image enlarged (double-click to shrink).'
+          : '🔍 Image normal size (double-click to enlarge).';
+      });
+
+      // onkeyup - character counter
+      const bioField = document.getElementById('bioField');
+      const counterDisplay = document.getElementById('counterDisplay');
+
+      bioField.addEventListener('keyup', function() {
+        const len = this.value.length;
+        const max = this.getAttribute('maxlength');
+        counterDisplay.textContent = len + ' / ' + max;
+      });
+    })();
+  </script>
+
+</body>
+</html>

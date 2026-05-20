@@ -6,3 +6,4 @@ This repository contains my progress and exercises completed during the 3-Week D
 
 ### Week 1 – HTML5, CSS3, JavaScript (May 19, 2026 – May 25, 2026)
 - **May 19, 2026**: Completed HTML5 Exercises 1–5.
+- **May 20, 2026**: Completed HTML5 Exercises 6–10.
