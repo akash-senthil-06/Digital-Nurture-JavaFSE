@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub – CSS Selectors Lab</title>
+    <style>
+        /* ----- Universal Selector ----- */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* ----- Element Selector ----- */
+        h2 {
+            color: #2e7d32;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        /* ----- ID Selector ----- */
+        #mainHeader {
+            background: #1a237e;
+            color: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 2.6rem;
+            letter-spacing: 3px;
+        }
+
+        /* ----- Class Selector ----- */
+        .eventCard {
+            border: 2px solid #bbb;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin: 16px 0;
+            background: #fafafa;
+            transition: box-shadow 0.3s;
+        }
+
+        .eventCard:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+
+        /* ----- Grouped Selector ----- */
+        h3, p {
+            font-family: 'Verdana', sans-serif;
+            margin: 6px 0;
+        }
+
+        h3 {
+            color: #bf360c;
+            font-size: 1.4rem;
+        }
+
+        /* ----- Descendant Selector ----- */
+        .eventCard p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* ----- Child Selector ----- */
+        .venue-list > li {
+            background: #e8eaf6;
+            padding: 6px 12px;
+            margin: 4px 0;
+            border-radius: 6px;
+            list-style: square inside;
+        }
+
+        /* ----- Attribute Selector ----- */
+        a[target="_blank"] {
+            color: #6a1b9a;
+            font-weight: bold;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #f5f5f5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="mainHeader">🎯 EventHub – Selectors Showcase</h1>
+
+    <h2>Upcoming Community Events</h2>
+
+    <div class="eventCard">
+        <h3>🎵 Jazz Night Under the Stars</h3>
+        <p>📍 Riverside Amphitheatre · July 12 · 7:30 PM</p>
+        <p>Featuring local jazz ensembles and food trucks.</p>
+        <a href="#" target="_blank">Get Tickets</a>
+    </div>
+
+    <div class="eventCard">
+        <h3>🍅 Farmers' Market Weekend</h3>
+        <p>📍 Town Square · Every Saturday · 8 AM – 1 PM</p>
+        <p>Fresh produce, baked goods, and handcrafted items.</p>
+        <a href="#" target="_blank">Vendor Info</a>
+    </div>
+
+    <h2>Venue Directory</h2>
+    <ul class="venue-list">
+        <li>Riverside Park</li>
+        <li>Community Center Hall</li>
+        <li>Memorial Library Lawn</li>
+    </ul>
+
+    <hr>
+    <p style="font-size: 0.85rem; color: #777;">
+        <strong>🧪 CSS Selectors used:</strong> universal (*), element (h2), ID (#mainHeader), class (.eventCard), grouped (h3, p), descendant (.eventCard p), child (.venue-list > li), attribute (a[target="_blank"]).
+    </p>
+
+</body>
+</html>

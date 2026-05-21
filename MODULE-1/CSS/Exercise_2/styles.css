@@ -1,0 +1,59 @@
+/* ===== Community Newsroom – Page Styling ===== */
+
+body {
+    background-color: #f4f1ea;
+    color: #2c3e50;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    line-height: 1.8;
+    margin: 0;
+    padding: 30px 50px;
+}
+
+.main-headline {
+    color: #8b4513;
+    text-align: center;
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    border-bottom: 4px double #8b4513;
+    padding-bottom: 10px;
+}
+
+.story-summary {
+    text-align: justify;
+    font-size: 1.1rem;
+    background: #fffaf0;
+    padding: 18px 24px;
+    border-radius: 8px;
+    border-left: 5px solid #cd853f;
+}
+
+.sidebar-note {
+    color: #556b2f;
+    text-align: right;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    background: #e8e0d0;
+    padding: 12px 20px;
+    margin-top: 25px;
+}
+
+.footer-meta {
+    text-align: center;
+    color: #7f8c8d;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.85rem;
+    border-top: 1px solid #ccc;
+    padding-top: 15px;
+    margin-top: 40px;
+}
+
+a {
+    color: #1e6bb8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #b22222;
+}

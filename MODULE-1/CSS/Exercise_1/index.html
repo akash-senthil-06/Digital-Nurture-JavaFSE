@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Carnival – CSS Types Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 40px;
+        }
+        .intro-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .note {
+            background: #fff3cd;
+            border-left: 6px solid #ffc107;
+            padding: 12px 18px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="color: red; text-align: center;">🎪 Community Carnival 2026</h1>
+
+    <div class="intro-box">
+        <p>Welcome to our annual Community Carnival! This year we're bringing together neighbours, local artists, and food vendors for a weekend of fun and connection.</p>
+        <p>Join us on June 20th at Riverside Park for live music, games, and fireworks.</p>
+    </div>
+
+    <div class="note">
+        <strong>📌 Did you know?</strong> This page demonstrates all three CSS methods:
+        <ul>
+            <li><strong>Inline</strong> – the h1 above uses <code>style="color: red"</code></li>
+            <li><strong>Internal</strong> – body background and intro-box styles are in a <code>&lt;style&gt;</code> block</li>
+            <li><strong>External</strong> – the paragraph rules come from <code>styles.css</code></li>
+        </ul>
+    </div>
+
+</body>
+</html>
