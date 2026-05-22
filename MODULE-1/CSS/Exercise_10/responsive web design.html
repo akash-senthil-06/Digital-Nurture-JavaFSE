@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Community Hub</title>
+    <style>
+        /* ----- Base Styles (mobile-first) ----- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f2eb;
+            color: #2d2d2d;
+        }
+
+        .site-header {
+            background: #3d2b1f;
+            color: white;
+            padding: 20px 5vw;
+            text-align: center;
+        }
+
+        .site-header h1 {
+            font-size: 6vw;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .site-header p {
+            font-size: 3.5vw;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            background: #6b4f3a;
+            padding: 10px 5vw;
+            gap: 8px;
+        }
+
+        .nav-bar a {
+            color: #f5efe6;
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 2.8vw;
+            transition: background 0.2s;
+        }
+
+        .nav-bar a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .hero-banner {
+            background: linear-gradient(145deg, #6b4f3a, #8b6f50);
+            color: white;
+            text-align: center;
+            padding: 12vw 5vw;
+        }
+
+        .hero-banner h2 {
+            font-size: 8vw;
+            line-height: 1.2;
+        }
+
+        .hero-banner p {
+            font-size: 4vw;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* ----- Flexbox Grid ----- */
+        .content-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 30px 5vw;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            flex: 1 1 260px;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .card-body {
+            padding: 18px 20px 22px;
+        }
+
+        .card-body h3 {
+            font-size: 1.3rem;
+            color: #3d2b1f;
+            margin-bottom: 6px;
+        }
+
+        .card-body p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .card-body a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #8b6f50;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .card-body a:hover {
+            text-decoration: underline;
+        }
+
+        .site-footer {
+            background: #2d2d2d;
+            color: #bbb;
+            text-align: center;
+            padding: 20px 5vw;
+            font-size: 2.8vw;
+        }
+
+        /* ----- Media Queries ----- */
+        @media (min-width: 600px) {
+            .site-header h1 { font-size: 2.2rem; }
+            .site-header p { font-size: 1rem; }
+            .nav-bar a { font-size: 1rem; }
+            .hero-banner h2 { font-size: 3rem; }
+            .hero-banner p { font-size: 1.2rem; }
+            .hero-banner { padding: 80px 5vw; }
+            .site-footer { font-size: 0.9rem; }
+        }
+
+        @media (min-width: 900px) {
+            .content-grid {
+                padding: 40px 6vw;
+                gap: 30px;
+            }
+            .card { flex: 1 1 280px; }
+            .hero-banner h2 { font-size: 3.6rem; }
+        }
+
+        @media (min-width: 1200px) {
+            .content-grid { padding: 50px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>🌳 Community Hub</h1>
+        <p>Your neighbourhood connection</p>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="#">Events</a>
+        <a href="#">Volunteer</a>
+        <a href="#">Directory</a>
+        <a href="#">News</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <section class="hero-banner">
+        <h2>Come Together</h2>
+        <p>Explore events, meet your neighbours, and make a difference.</p>
+    </section>
+
+    <div class="content-grid">
+        <div class="card">
+            <img src="https://picsum.photos/id/718/400/300" alt="Community event">
+            <div class="card-body">
+                <h3>Jazz Picnic</h3>
+                <p>Sunday, June 15 · 4–8 PM · Riverside Park. Bring a blanket and enjoy live local jazz.</p>
+                <a href="#">Learn more →</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://picsum.photos/id/783/400/300" alt="Workshop">
+            <div class="card-body">
+                <h3>Urban Gardening 101</h3>
+                <p>Wednesday, June 18 · 6 PM · Library Community Room. Free starter kit included!</p>
+                <a href="#">Sign up →</a>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://picsum.photos/id/790/400/300" alt="Volunteer">
+            <div class="card-body">
+                <h3>Riverbank Cleanup</h3>
+                <p>Saturday, June 28 · 9 AM–12 PM. Gloves and bags provided. All ages welcome.</p>
+                <a href="#">Join →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        &copy; 2026 Community Hub &nbsp;·&nbsp; Built with 💚 for local connections
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Column Layout – Community News</title>
+    <style>
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #f8f5ef;
+            margin: 0;
+            padding: 40px 30px;
+            color: #2d2d2d;
+        }
+
+        .news-wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px 35px;
+            border-radius: 18px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+        }
+
+        .paper-title {
+            font-size: 3.2rem;
+            text-align: center;
+            margin: 0 0 6px;
+            color: #3d2b1f;
+            letter-spacing: 3px;
+            border-bottom: 4px double #b8a28c;
+            padding-bottom: 10px;
+        }
+
+        .paper-date {
+            text-align: center;
+            color: #8b7a66;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0 0 30px;
+        }
+
+        /* ----- Multi-Column Layout ----- */
+        .columns-news {
+            column-count: 2;
+            column-gap: 40px;
+            column-rule: 2px solid #d4c8b8;
+            text-align: justify;
+        }
+
+        .columns-news h2 {
+            column-span: all;
+            font-size: 1.8rem;
+            color: #5c4033;
+            margin-top: 0;
+            margin-bottom: 16px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .columns-news h3 {
+            font-size: 1.2rem;
+            color: #6b4f3a;
+            margin: 12px 0 6px;
+        }
+
+        .columns-news p {
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 0 0 16px;
+            break-inside: avoid;
+        }
+
+        .columns-news .byline {
+            font-style: italic;
+            color: #8b7a66;
+            font-size: 0.85rem;
+            margin-top: -10px;
+        }
+
+        .featured-quote {
+            column-span: all;
+            font-size: 1.5rem;
+            font-style: italic;
+            text-align: center;
+            color: #5c4033;
+            border-top: 2px solid #e0d8cc;
+            border-bottom: 2px solid #e0d8cc;
+            padding: 16px 0;
+            margin: 20px 0;
+        }
+
+        .col-footer {
+            column-span: all;
+            text-align: center;
+            color: #aaa;
+            font-size: 0.8rem;
+            border-top: 1px solid #eee;
+            padding-top: 16px;
+            margin-top: 20px;
+        }
+
+        .key-stats {
+            background: #f5efe6;
+            padding: 12px 18px;
+            border-radius: 8px;
+            break-inside: avoid;
+            margin-bottom: 16px;
+        }
+
+        .key-stats strong {
+            color: #3d2b1f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="news-wrapper">
+        <h1 class="paper-title">The Weekly Chronicle</h1>
+        <p class="paper-date">Monday, 3 June 2026 · Vol. IV, No. 22</p>
+
+        <div class="columns-news">
+
+            <h2>🌿 Community &amp; Culture</h2>
+
+            <h3>Riverfront Park Opens to Record Crowds</h3>
+            <p class="byline">by Elena Vasquez</p>
+            <p>Thousands gathered this weekend to celebrate the grand opening of the Riverfront Park &mdash; a twelve-acre green space built on a former rail yard. Features include accessible walking paths, a wetlands observation deck, and a dedicated area for food trucks and pop-up markets.</p>
+
+            <div class="key-stats">
+                <strong>📊 By the numbers:</strong> 12 acres · 3,200 trees planted · $4.7M raised via community bonds · 86% local contractor participation.
+            </div>
+
+            <h3>Local Student Wins National Science Fair</h3>
+            <p class="byline">by Marcus Kim</p>
+            <p>Seventeen-year-old Aisha Patel of Northwood High took top honours at the National Youth Science Expo for her low-cost water filtration system designed for rural communities. The system uses recycled materials and can filter up to five litres per hour. Patel has already received interest from two non-profit organisations looking to pilot the design in South Asia.</p>
+
+            <h3>Neighbourhood Watch: New Mural Trail</h3>
+            <p class="byline">by Diego Reyes</p>
+            <p>A new self-guided mural trail launching this month connects twelve large-scale artworks across downtown. Each piece was created by a local artist and tells a story about the neighbourhood's history. QR codes on each mural link to audio narratives recorded by long-time residents.</p>
+
+        </div>
+
+        <div class="featured-quote">
+            "This park is proof that when a community dreams together, it builds something extraordinary."
+            <br>— Mayor Linda Okonkwo
+        </div>
+
+        <div class="columns-news">
+
+            <h2>📰 In Brief</h2>
+
+            <h3>Library Launches Seed Lending Program</h3>
+            <p>The public library's new "Grow &amp; Return" initiative lets patrons check out seed packets. After harvesting, participants are asked to return seeds from their healthiest plants to keep the program sustainable.</p>
+
+            <h3>Bike-to-Work Week Returns</h3>
+            <p>June 16–22 marks the annual Bike-to-Work Week. The city is adding temporary bike lanes on three major corridors and offering free tune-up stations at five commuter hubs. Registration includes a chance to win a new e-bike.</p>
+
+            <h3>Volunteers Needed for River Cleanup</h3>
+            <p>The annual River Cleanup Day is scheduled for Saturday, June 28. Volunteers are asked to meet at Riverside Park at 8:30 AM. Gloves, bags, and refreshments will be provided.</p>
+
+        </div>
+
+        <div class="col-footer">
+            <code>column-count: 2</code> · <code>column-gap: 40px</code> · <code>column-rule: 2px solid #d4c8b8</code> · <code>column-span: all</code> on headings and quotes.
+        </div>
+    </div>
+
+</body>
+</html>

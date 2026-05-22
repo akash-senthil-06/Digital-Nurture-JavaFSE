@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debugging Practice – DevTools Playground</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f0ece4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .debug-challenge {
+            max-width: 500px;
+            background: white;
+            padding: 30px 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .debug-challenge h1 {
+            color: #3d2b1f;
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        .mystery-box {
+            width: 200px;
+            height: 200px;
+            background: #ffb74d;
+            border: 4px solid #e65100;
+            border-radius: 20px;
+            margin: 24px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #3d2b1f;
+            box-shadow: 0 4px 12px rgba(230, 81, 0, 0.3);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .mystery-box:hover {
+            background: #ffa726;
+            transform: scale(1.05);
+        }
+
+        .instructions {
+            text-align: left;
+            background: #f5efe6;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border-left: 5px solid #e65100;
+            margin-top: 20px;
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+            margin: 8px 0;
+        }
+
+        .instructions li {
+            margin: 6px 0;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        code {
+            background: #e8e0d0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .hint-toggle {
+            margin-top: 18px;
+            background: #e8e0d0;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #3d2b1f;
+            transition: background 0.2s;
+        }
+
+        .hint-toggle:hover {
+            background: #d4c8b8;
+        }
+
+        .hint-content {
+            display: none;
+            margin-top: 14px;
+            padding: 14px;
+            background: #fff8e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #666;
+            text-align: left;
+        }
+
+        .hint-content.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="debug-challenge">
+        <h1>🛠️ DevTools Debugging Challenge</h1>
+        <p>Inspect the orange box below using your browser's DevTools.</p>
+
+        <div class="mystery-box">
+            Inspect Me!
+        </div>
+
+        <div class="instructions">
+            <strong>📋 Your tasks:</strong>
+            <ol>
+                <li>Right-click the orange box and select <strong>Inspect</strong> (or press <code>F12</code>).</li>
+                <li>In the <strong>Elements/Inspector</strong> tab, find the <code>.mystery-box</code> div.</li>
+                <li>Look at the <strong>Styles</strong> panel — what is the <code>border-radius</code> value?</li>
+                <li>In the <strong>Computed</strong> tab, check the <code>box-shadow</code> values.</li>
+                <li>Toggle the <code>:hover</code> state in the Styles panel to see the background change.</li>
+                <li>Try changing the <code>width</code> to <code>250px</code> live in the Styles panel.</li>
+                <li>Find which rule gives the box its <code>background</code> color.</li>
+            </ol>
+        </div>
+
+        <button class="hint-toggle" onclick="this.nextElementSibling.classList.toggle('show')">
+            💡 Show Hint
+        </button>
+        <div class="hint-content">
+            The box uses <code>background: #ffb74d</code>, <code>border: 4px solid #e65100</code>,<br>
+            <code>border-radius: 20px</code>, <code>box-shadow</code>, and a <code>:hover</code> transition.<br>
+            Try the <strong>Computed</strong> tab to see the full box model breakdown!
+        </div>
+    </div>
+
+</body>
+</html>

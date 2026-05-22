@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Styling – Event Schedule</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #f5f2eb;
+            padding: 40px 30px;
+            max-width: 960px;
+            margin: 0 auto;
+            color: #2d2d2d;
+        }
+
+        h1 {
+            text-align: center;
+            color: #3d2b1f;
+            font-size: 2.6rem;
+            margin-bottom: 10px;
+        }
+
+        .subhead {
+            text-align: center;
+            color: #8b7a66;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        /* ----- Table Styling ----- */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .schedule-table thead tr {
+            background: linear-gradient(135deg, #3d2b1f, #6b4f3a);
+            color: white;
+        }
+
+        .schedule-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .schedule-table td {
+            padding: 14px 20px;
+            border-bottom: 1px solid #e0d8cc;
+        }
+
+        .schedule-table tbody tr:nth-child(even) {
+            background: #f7f2e9;
+        }
+
+        .schedule-table tbody tr:hover {
+            background: #e8dfd0;
+            transition: background 0.25s;
+        }
+
+        .schedule-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0d8cc;
+            color: #3d2b1f;
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-music { background: #ffdab9; }
+        .tag-food { background: #b5e7a0; }
+        .tag-kids { background: #b3d9ff; }
+        .tag-arts { background: #e6b3e6; }
+        .tag-talk { background: #ffe082; }
+
+        .note {
+            margin-top: 30px;
+            background: #e8e0d0;
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        code {
+            background: #ddd;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📅 Summer Festival Schedule</h1>
+    <p class="subhead">June – August 2026 · All events at Riverside Park (weather permitting)</p>
+
+    <table class="schedule-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Event</th>
+                <th>Time</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>June 14</td>
+                <td>Sunset Jazz Night</td>
+                <td>7:00 PM – 10:00 PM</td>
+                <td><span class="tag tag-music">🎵 Music</span></td>
+            </tr>
+            <tr>
+                <td>June 21</td>
+                <td>Global Food Fair</td>
+                <td>11:00 AM – 8:00 PM</td>
+                <td><span class="tag tag-food">🍜 Food</span></td>
+            </tr>
+            <tr>
+                <td>July 5</td>
+                <td>Kids' Art &amp; Science Expo</td>
+                <td>10:00 AM – 4:00 PM</td>
+                <td><span class="tag tag-kids">🧪 Kids</span></td>
+            </tr>
+            <tr>
+                <td>July 19</td>
+                <td>Outdoor Cinema – Classic Films</td>
+                <td>8:30 PM – 11:30 PM</td>
+                <td><span class="tag tag-arts">🎬 Arts</span></td>
+            </tr>
+            <tr>
+                <td>August 2</td>
+                <td>Community Mural Paint Day</td>
+                <td>9:00 AM – 3:00 PM</td>
+                <td><span class="tag tag-arts">🎨 Arts</span></td>
+            </tr>
+            <tr>
+                <td>August 16</td>
+                <td>Author Talk &amp; Book Swap</td>
+                <td>2:00 PM – 5:00 PM</td>
+                <td><span class="tag tag-talk">📚 Talk</span></td>
+            </tr>
+            <tr>
+                <td>August 30</td>
+                <td>End-of-Summer Block Party</td>
+                <td>3:00 PM – 10:00 PM</td>
+                <td><span class="tag tag-music">🎉 Music</span></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note">
+        <strong>🎯 Table features:</strong>
+        <code>border-collapse: collapse</code> ·
+        <code>nth-child(even)</code> zebra striping ·
+        gradient <code>&lt;th&gt;</code> background ·
+        hover row highlight ·
+        rounded corners with <code>overflow: hidden</code>.
+    </div>
+
+</body>
+</html>

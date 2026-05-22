@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links & Lists – Community Directory</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f0ede6;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 30px;
+            color: #333;
+        }
+
+        h1 {
+            color: #4a3728;
+            border-bottom: 3px solid #b8a28c;
+            padding-bottom: 10px;
+        }
+
+        /* ----- Link States ----- */
+        a {
+            font-weight: 600;
+            text-decoration: none;
+            padding: 2px 6px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        a:link {
+            color: #1565c0;
+        }
+
+        a:visited {
+            color: #7b1fa2;
+        }
+
+        a:hover {
+            color: #c62828;
+            background: #ffe0e0;
+        }
+
+        a:active {
+            color: #2e7d32;
+        }
+
+        /* ----- Custom Unordered List ----- */
+        .resource-list {
+            list-style: none;
+            padding-left: 0;
+            margin: 30px 0;
+        }
+
+        .resource-list li {
+            background: white;
+            padding: 14px 18px 14px 48px;
+            margin: 8px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            position: relative;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .resource-list li::before {
+            content: "➡️";
+            position: absolute;
+            left: 14px;
+            top: 12px;
+            font-size: 1.2rem;
+        }
+
+        .resource-list li:hover {
+            transform: translateX(6px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+        }
+
+        .resource-list li a {
+            display: inline-block;
+            margin-left: 4px;
+        }
+
+        /* ----- Nested List ----- */
+        .sub-list {
+            list-style: circle inside;
+            margin-top: 8px;
+            padding-left: 20px;
+            color: #555;
+        }
+
+        .sub-list li {
+            background: transparent;
+            box-shadow: none;
+            padding: 4px 0;
+            border-radius: 0;
+            font-size: 0.95rem;
+        }
+
+        .sub-list li::before {
+            content: none;
+        }
+
+        .sub-list li:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* ----- Definition List ----- */
+        .glossary {
+            background: #e8e0d0;
+            padding: 20px 24px;
+            border-radius: 14px;
+            margin-top: 35px;
+        }
+
+        .glossary dt {
+            font-weight: 700;
+            color: #4a3728;
+            margin-top: 12px;
+        }
+
+        .glossary dd {
+            margin-left: 20px;
+            color: #5a4a3a;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #c4b8a8;
+            margin: 30px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📚 Community Resource Directory</h1>
+
+    <p><strong>Try clicking these links to see the different states:</strong></p>
+    <p>
+        <a href="#volunteer">Volunteer Opportunities</a> ·
+        <a href="#workshops">Workshop Calendar</a> ·
+        <a href="#grants">Grant Applications</a> ·
+        <a href="#"> Archived Bulletins</a>
+    </p>
+
+    <h2>📋 Upcoming Volunteer Roles</h2>
+    <ul class="resource-list">
+        <li>
+            <a href="#river-cleanup">Riverbank Cleanup Captain</a>
+            <ul class="sub-list">
+                <li>Saturday, June 14 · 9 AM – 12 PM</li>
+                <li>Equipment &amp; refreshments provided</li>
+            </ul>
+        </li>
+        <li>
+            <a href="#mentor">Youth Mentor – Coding Club</a>
+            <ul class="sub-list">
+                <li>Weekly on Wednesdays · 4 – 6 PM</li>
+                <li>Basic Python &amp; Scratch experience helpful</li>
+            </ul>
+        </li>
+        <li>
+            <a href="#festival">Festival Setup Crew</a>
+            <ul class="sub-list">
+                <li>June 24–26 · Flexible shifts</li>
+                <li>Heavy lifting and decorating</li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="glossary">
+        <h3>📖 Quick Glossary</h3>
+        <dl>
+            <dt>Community Hub</dt>
+            <dd>A local center that hosts events, classes, and social gatherings for residents.</dd>
+            <dt>Micro-grant</dt>
+            <dd>A small fund (typically under $2,000) awarded to community-led projects.</dd>
+            <dt>Placemaking</dt>
+            <dd>The collaborative process of shaping public spaces to maximize shared value.</dd>
+        </dl>
+    </div>
+
+    <hr>
+    <p style="font-size: 0.85rem; color: #888;">
+        <strong>🎯 Link states:</strong> <code>:link</code> (blue), <code>:visited</code> (purple), <code>:hover</code> (red + background), <code>:active</code> (green).<br>
+        <strong>List styles:</strong> Custom bullet via <code>::before</code>, nested <code>&lt;ul&gt;</code>, and <code>&lt;dl&gt;</code>.
+    </p>
+
+</body>
+</html>
