@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Objects & Prototypes</title>
+</head>
+<body>
+    <div id="info"></div>
+    <script>
+        function Event(name, seats) {
+            this.name = name;
+            this.seats = seats;
+        }
+        Event.prototype.checkAvailability = function () {
+            return this.seats > 0 ? "Seats open" : "Sold out";
+        };
+        let workshop = new Event("React Bootcamp", 15);
+        document.getElementById("info").innerHTML =
+            workshop.name + "<br>" +
+            workshop.checkAvailability();
+    </script>
+</body>
+</html>

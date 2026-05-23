@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Functions</title>
+</head>
+<body>
+    <div id="display"></div>
+    <script>
+        function addEvent(name) {
+            return name + " created";
+        }
+        function registerUser(user) {
+            return user + " registered";
+        }
+        document.getElementById("display").innerHTML =
+            addEvent("Art Expo") + "<br>" +
+            registerUser("Priya");
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arrays & Methods</title>
+</head>
+<body>
+    <div id="list"></div>
+    <script>
+        let events = [];
+        events.push("Jazz Night");
+        events.push("Coding Hackathon");
+        events.push("Photography Walk");
+        let cards = events.map(function (item) {
+            return "&#9654; " + item;
+        });
+        document.getElementById("list").innerHTML =
+            cards.join("<br>");
+    </script>
+</body>
+</html>
