@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Error Handling</title>
+</head>
+<body>
+    <h2>Upcoming Shows</h2>
+    <div id="output"></div>
+    <script>
+        let shows = [
+            { title: "Stand-up Comedy", capacity: 80 },
+            { title: "Magic Show", capacity: 0 }
+        ];
+        let html = "";
+        shows.forEach(function (show) {
+            if (show.capacity > 0) {
+                html += show.title + " — Available<br>";
+            } else {
+                html += show.title + " — Full<br>";
+            }
+        });
+        try {
+            let x = undefined;
+            x.something();
+        } catch (err) {
+            html += "<br>Caught an error: " + err.message;
+        }
+        document.getElementById("output").innerHTML = html;
+    </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation</title>
+</head>
+<body>
+    <h3>Event Cards</h3>
+    <div id="cardContainer"></div>
+    <button onclick="addEventCard()">Add Event Card</button>
+    <script>
+        function addEventCard() {
+            let container = document.querySelector("#cardContainer");
+            let card = document.createElement("div");
+            card.style.border = "1px solid #999";
+            card.style.padding = "10px";
+            card.style.margin = "8px 0";
+            card.textContent = "Event #" + (container.children.length + 1) + " — Workshop";
+            container.appendChild(card);
+        }
+    </script>
+</body>
+</html>

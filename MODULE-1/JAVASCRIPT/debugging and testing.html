@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debugging & Testing</title>
+</head>
+<body>
+    <h2 id="counter">Seats: 50</h2>
+    <button onclick="runTest()">Test Seat Count</button>
+    <script>
+        function runTest() {
+            let seats = 50;
+            let booked = 7;
+            seats -= booked;
+            document.getElementById("counter").innerHTML =
+                "Remaining seats: " + seats;
+            console.log("Test completed — seats left:", seats);
+        }
+    </script>
+</body>
+</html>

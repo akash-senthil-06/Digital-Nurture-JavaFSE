@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Working with Forms</title>
+</head>
+<body>
+    <form id="bookingForm">
+        <input type="text" name="attendee" placeholder="Your name">
+        <br><br>
+        <input type="email" name="emailAddr" placeholder="Email address">
+        <br><br>
+        <select name="eventChoice">
+            <option value="">Pick an event</option>
+            <option>Concert</option>
+            <option>Workshop</option>
+        </select>
+        <br><br>
+        <button type="submit">Register</button>
+    </form>
+    <p id="errorMsg"></p>
+    <script>
+        document.getElementById("bookingForm")
+            .addEventListener("submit", function (e) {
+                e.preventDefault();
+                let name = this.elements["attendee"].value.trim();
+                let email = this.elements["emailAddr"].value.trim();
+                let event = this.elements["eventChoice"].value;
+                if (name === "" || email === "" || event === "") {
+                    document.getElementById("errorMsg").textContent =
+                        "Please fill in all fields.";
+                } else {
+                    alert("Thanks " + name + "! You are registered for " + event + ".");
+                }
+            });
+    </script>
+</body>
+</html>
