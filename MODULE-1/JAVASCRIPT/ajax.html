@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AJAX with Fetch</title>
+</head>
+<body>
+    <button onclick="postRegistration()">Submit Registration</button>
+    <p id="response"></p>
+    <script>
+        function postRegistration() {
+            let msg = document.getElementById("response");
+            msg.textContent = "Submitting...";
+            setTimeout(function () {
+                fetch("https://jsonplaceholder.typicode.com/posts", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        name: "Ananya"
+                    }),
+                    headers: {
+                        "Content-Type": "application/json"
+                    }
+                })
+                    .then(function (res) { return res.json(); })
+                    .then(function (data) {
+                        msg.innerHTML = "Registered! ID: " + data.id;
+                        console.log(data);
+                    });
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

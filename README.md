@@ -11,3 +11,4 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **May 22, 2026**: Completed CSS3 Exercises 6–11.
 - **May 23, 2026**: Completed JavaScript Exercises 1–5.
 - **May 24, 2026**: Completed JavaScript Exercises 6–10.
+- **May 25, 2026**: Completed JavaScript Exercises 11–14 & Frontend Screenshot Verification.

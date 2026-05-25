@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>jQuery FadeOut</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <button id="dismissBtn">Dismiss Card</button>
+    <div id="noticeCard">
+        <p>Special Offer: Buy 1 Get 1 Free!</p>
+    </div>
+    <script>
+        $("#dismissBtn").click(function () {
+            $("#noticeCard").fadeOut();
+        });
+    </script>
+</body>
+</html>

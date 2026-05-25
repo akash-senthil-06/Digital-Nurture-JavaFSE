@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Async JavaScript</title>
+</head>
+<body>
+    <h2 id="status">Retrieving events...</h2>
+    <script>
+        function fetchEvents() {
+            return new Promise(function (resolve) {
+                setTimeout(function () {
+                    resolve(["Open Mic Night", "AI Summit", "Yoga Retreat"]);
+                }, 2000);
+            });
+        }
+        async function loadEvents() {
+            let list = await fetchEvents();
+            document.getElementById("status").innerHTML =
+                list.join(" &middot; ");
+        }
+        loadEvents();
+    </script>
+</body>
+</html>
