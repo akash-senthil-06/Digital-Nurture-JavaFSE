@@ -12,3 +12,6 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **May 23, 2026**: Completed JavaScript Exercises 1–5.
 - **May 24, 2026**: Completed JavaScript Exercises 6–10.
 - **May 25, 2026**: Completed JavaScript Exercises 11–14 & Frontend Screenshot Verification.
+
+### Week 2 – Bootstrap 5 + ANSI SQL using MySQL (May 26, 2026 – June 1, 2026)
+- **May 26, 2026**: Completed Bootstrap Exercises 1–5.
