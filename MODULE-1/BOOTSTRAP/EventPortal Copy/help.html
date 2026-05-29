@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Documentation — Urban Connect Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Back to Portal</a>
+            <span class="nav-brand"><i class="fas fa-book"></i> Documentation</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="card help-card">
+            <h1><i class="fas fa-file-alt"></i> Technical Documentation</h1>
+
+            <section class="help-section">
+                <h2><i class="fas fa-paint-brush"></i> Custom Styling</h2>
+                <p>The portal uses CSS custom properties (variables) defined in <code>:root</code> for consistent theming. Layouts rely on CSS Grid for page structure and Flexbox for component alignment. All pages are fully responsive — the grid collapses to a single column on smaller viewports via media queries. Utility classes for spacing, colour, and typography keep the stylesheet DRY.</p>
+            </section>
+
+            <section class="help-section">
+                <h2><i class="fab fa-js"></i> Vanilla JavaScript</h2>
+                <p>Interactive behaviour is driven by plain ES6+ JavaScript with no framework overhead. Modals are opened and closed by toggling CSS classes on overlay elements. The <code>fetch</code> API retrieves event data from a local JSON file; responses are parsed and rendered as cards using DOM manipulation methods such as <code>createElement</code> and <code>innerHTML</code>. Event delegation handles clicks on dynamically created elements.</p>
+            </section>
+
+            <aside class="info-box">
+                <i class="fas fa-lightbulb"></i>
+                <span><strong>Customisation tip:</strong> Edit the CSS variables in <code>styles.css</code> to change the colour scheme instantly. Update <code>events.json</code> to add or modify event listings without touching the markup.</span>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Urban Connect Hub. Built with <i class="fas fa-heart"></i> for the community.</p>
+        </div>
+    </footer>
+</body>
+</html>

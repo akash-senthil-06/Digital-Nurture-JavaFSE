@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Connect Hub — Community Event Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    #welcomeBanner {
+      background: linear-gradient(135deg, #0d6efd, #6610f2);
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 20px rgba(13, 110, 253, 0.3);
+      margin-bottom: 1.5rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #welcomeBanner:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(13, 110, 253, 0.45);
+    }
+    #welcomeBanner i {
+      margin-right: 0.5rem;
+    }
+    .highlight {
+      background: linear-gradient(120deg, rgba(255, 193, 7, 0.25), rgba(255, 193, 7, 0.08));
+      border-left: 4px solid #ffc107;
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      font-weight: 500;
+      color: #333;
+      margin: 1rem 0;
+    }
+    .highlight i {
+      color: #ffc107;
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <nav class="navbar navbar-glass" id="topNav">
+    <div class="nav-container">
+      <a href="#" class="brand"><i class="fas fa-city"></i> Urban Connect Hub</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation"><i class="fas fa-bars"></i></button>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#hero" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#eventsGrid" class="nav-link"><i class="fas fa-calendar-alt"></i> Events</a></li>
+        <li><a href="#regForm" class="nav-link"><i class="fas fa-pen"></i> Register</a></li>
+        <li><a href="#gallerySect" class="nav-link"><i class="fas fa-images"></i> Gallery</a></li>
+      </ul>
+      <form class="search-form" id="searchForm" role="search">
+        <input type="text" placeholder="Search events..." aria-label="Search">
+        <button type="submit"><i class="fas fa-search"></i></button>
+      </form>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div id="welcomeBanner"><i class="fas fa-bullhorn"></i> Welcome — discover what's happening in your neighbourhood!</div>
+    <h1 class="hero-title">Where Community <span class="text-gradient">Comes Alive</span></h1>
+    <p class="hero-subtitle">From workshops to festivals, find and join events that matter to you.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary btn-lg" id="exploreBtn"><i class="fas fa-compass"></i> Explore Events</button>
+      <button class="btn btn-outline btn-lg" id="nearbyBtn"><i class="fas fa-location-dot"></i> Find Nearby</button>
+    </div>
+    <div id="geoResult" class="geo-box">
+      <i class="fas fa-map-pin"></i> <span id="geoText">Click "Find Nearby" to discover local happenings.</span>
+    </div>
+  </section>
+
+  <!-- Special Offer Box -->
+  <div class="offer-strip">
+    <i class="fas fa-gift offer-icon"></i>
+    <span class="offer-text"><strong>Early Bird Special:</strong> Register for three or more events this month and get <strong>20% off</strong> your next ticket!</span>
+  </div>
+
+  <!-- Layout Wrapper: Sidebar + Main -->
+  <div class="layout-dual">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidePanel">
+      <div class="sidebar-card">
+        <h3><i class="fas fa-sliders-h"></i> Filter Events</h3>
+        <label for="catFilter">Category</label>
+        <select id="catFilter">
+          <option value="all">All Categories</option>
+          <option value="workshop">Workshops</option>
+          <option value="festival">Festivals</option>
+          <option value="meetup">Meetups</option>
+          <option value="sports">Sports</option>
+          <option value="music">Music</option>
+        </select>
+        <button class="btn btn-sm btn-secondary" id="clearFilters"><i class="fas fa-undo-alt"></i> Clear Settings</button>
+      </div>
+      <div class="sidebar-card">
+        <h3><i class="fas fa-newspaper"></i> Latest Buzz</h3>
+        <ul class="news-feed">
+          <li><span class="news-badge">New</span> Park cleanup rescheduled to June 12</li>
+          <li><span class="news-badge">Hot</span> Summer music fest lineup announced</li>
+          <li><span class="news-badge">Info</span> Volunteer applications are now open</li>
+          <li><span class="news-badge">Alert</span> Venue change for weekend yoga</li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+
+      <!-- Events Grid -->
+      <section id="eventsGrid" class="section-block">
+        <h2 class="section-title"><i class="fas fa-calendar-week"></i> Upcoming Gatherings</h2>
+        <div class="grid-events" id="eventContainer"></div>
+      </section>
+
+      <!-- Registration Form -->
+      <section id="regForm" class="section-block">
+        <h2 class="section-title"><i class="fas fa-user-plus"></i> Register for an Event</h2>
+        <form id="registerForm" class="card-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regName"><i class="fas fa-user"></i> Full Name</label>
+              <input type="text" id="regName" required placeholder="Alex Rivera">
+            </div>
+            <div class="form-group">
+              <label for="regEmail"><i class="fas fa-envelope"></i> Email Address</label>
+              <input type="email" id="regEmail" required placeholder="alex@example.com">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPhone"><i class="fas fa-phone"></i> Phone</label>
+              <input type="tel" id="regPhone" required pattern="[0-9]{10}" placeholder="9876543210" maxlength="10">
+              <small class="hint">Enter 10-digit number</small>
+            </div>
+            <div class="form-group">
+              <label for="regDate"><i class="fas fa-calendar-day"></i> Preferred Date</label>
+              <input type="date" id="regDate" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="regType"><i class="fas fa-tag"></i> Event Type</label>
+            <select id="regType">
+              <option value="basic" data-fee="0">Basic — Free</option>
+              <option value="standard" data-fee="15">Standard — $15</option>
+              <option value="premium" data-fee="30">Premium — $30</option>
+              <option value="vip" data-fee="50">VIP — $50</option>
+            </select>
+            <span class="fee-display" id="feeDisplay">Fee: $0</span>
+          </div>
+          <div class="form-group">
+            <label for="regMsg"><i class="fas fa-comment"></i> Message / Requests</label>
+            <textarea id="regMsg" rows="4" maxlength="200" placeholder="Any special requests..."></textarea>
+            <small class="char-count"><span id="charCount">0</span> / 200</small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-paper-plane"></i> Submit Registration</button>
+          <div id="regSuccess" class="success-message" style="display:none;">
+            <i class="fas fa-check-circle"></i> You're registered! A confirmation email is on its way.
+          </div>
+        </form>
+      </section>
+
+      <!-- Gallery Table -->
+      <section id="gallerySect" class="section-block">
+        <h2 class="section-title"><i class="fas fa-camera"></i> Event Moments</h2>
+        <div class="table-responsive">
+          <table class="gallery-table">
+            <thead>
+              <tr><th colspan="3">Highlights from Past Events</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><img src="https://picsum.photos/id/433/400/280" alt="Art Workshop" class="gallery-img" data-zoom></td>
+                <td><img src="https://picsum.photos/id/577/400/280" alt="Music Festival" class="gallery-img" data-zoom></td>
+                <td><img src="https://picsum.photos/id/582/400/280" alt="Food Carnival" class="gallery-img" data-zoom></td>
+              </tr>
+              <tr>
+                <td><img src="https://picsum.photos/id/593/400/280" alt="Yoga Retreat" class="gallery-img" data-zoom></td>
+                <td><img src="https://picsum.photos/id/659/400/280" alt="Tech Talk" class="gallery-img" data-zoom></td>
+                <td><img src="https://picsum.photos/id/718/400/280" alt="Charity Run" class="gallery-img" data-zoom></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Video Promo -->
+      <section class="section-block" id="videoSect">
+        <h2 class="section-title"><i class="fas fa-video"></i> See the Vibe</h2>
+        <div class="video-wrapper">
+          <video id="promoVideo" controls preload="metadata" oncanplay="console.log('Promo video ready to play')">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            Your browser doesn't support video.
+          </video>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section-block" id="faqSect">
+        <h2 class="section-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+        <div class="accordion">
+          <details>
+            <summary><i class="fas fa-ticket-alt"></i> How do I get tickets?</summary>
+            <p>Select an event from the grid above and click "Details" to purchase directly through our secure portal.</p>
+          </details>
+          <details>
+            <summary><i class="fas fa-wallet"></i> What is the refund policy?</summary>
+            <p>Full refunds are available up to 48 hours before the event. Half refunds apply within 24–48 hours.</p>
+          </details>
+          <details>
+            <summary><i class="fas fa-wheelchair"></i> Is the venue accessible?</summary>
+            <p>All our partnered venues comply with ADA accessibility standards. Contact us for specific accommodations.</p>
+          </details>
+          <details>
+            <summary><i class="fas fa-dog"></i> Can I bring my pet?</summary>
+            <p>Pets are welcome at outdoor events. Indoor events allow service animals only.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Admin Profile Card -->
+      <section class="section-block" id="adminCard">
+        <h2 class="section-title"><i class="fas fa-id-badge"></i> Meet Your Host</h2>
+        <div class="profile-card">
+          <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff&size=128" alt="Admin Avatar" class="avatar">
+          <h3>Jordan Chen</h3>
+          <span class="role">Community Director</span>
+          <p class="bio">Passionate about bringing neighbours together through shared experiences. Organising events since 2019.</p>
+          <div class="profile-actions">
+            <button class="btn btn-sm btn-primary"><i class="fas fa-envelope"></i> Message</button>
+            <button class="btn btn-sm btn-secondary"><i class="fas fa-phone"></i> Call</button>
+            <button class="btn btn-sm btn-outline"><i class="fab fa-linkedin"></i> Connect</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community Stats -->
+      <section class="section-block" id="statsSect">
+        <h2 class="section-title"><i class="fas fa-chart-line"></i> Community Snapshot</h2>
+        <div class="stats-grid">
+          <div class="stat-card"><span class="stat-num">1,240+</span><span class="stat-label">Events Hosted</span></div>
+          <div class="stat-card"><span class="stat-num">8,700</span><span class="stat-label">Active Members</span></div>
+          <div class="stat-card"><span class="stat-num">96%</span><span class="stat-label">Satisfaction Rate</span></div>
+          <div class="stat-card"><span class="stat-num">52</span><span class="stat-label">Partner Venues</span></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#hero">Home</a> <span class="sep">·</span>
+        <a href="#eventsGrid">Events</a> <span class="sep">·</span>
+        <a href="#regForm">Register</a> <span class="sep">·</span>
+        <a href="#gallerySect">Gallery</a> <span class="sep">·</span>
+        <a href="#faqSect">FAQ</a>
+      </div>
+      <div class="footer-social">
+        <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Urban Connect Hub. Built with <i class="fas fa-heart" style="color:#dc3545;"></i> for the community.</p>
+    </div>
+  </footer>
+
+  <!-- Modal: Event Details -->
+  <div class="modal" id="eventModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h3 id="modalTitle">Event Title</h3>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <p id="modalDesc">Description goes here.</p>
+        <small id="modalMeta">Category · Date · Location</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Image Zoom -->
+  <div class="modal" id="imageModal">
+    <div class="modal-backdrop"></div>
+    <div class="modal-dialog modal-img">
+      <button class="modal-close" id="imgModalClose">&times;</button>
+      <img id="zoomTarget" src="" alt="Zoomed event image">
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

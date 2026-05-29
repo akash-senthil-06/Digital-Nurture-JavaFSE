@@ -17,3 +17,4 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **May 26, 2026**: Completed Bootstrap Exercises 1–5.
 - **May 27, 2026**: Completed Bootstrap Exercises 6–10.
 - **May 28, 2026**: Completed Bootstrap Exercises 11–15.
+- **May 29, 2026**: Completed Bootstrap Exercises 16–19 & Event Portal integration.
