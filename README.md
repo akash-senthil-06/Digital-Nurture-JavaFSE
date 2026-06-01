@@ -20,3 +20,4 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **May 29, 2026**: Completed Bootstrap Exercises 16–19 & Event Portal integration.
 - **May 30, 2026**: Completed ANSI SQL Exercises 1–8.
 - **May 31, 2026**: Completed ANSI SQL Exercises 9–16.
+- **June 1, 2026**: Completed ANSI SQL Exercises 17–25 & SQL Screenshot Verification.
