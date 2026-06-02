@@ -21,3 +21,6 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **May 30, 2026**: Completed ANSI SQL Exercises 1–8.
 - **May 31, 2026**: Completed ANSI SQL Exercises 9–16.
 - **June 1, 2026**: Completed ANSI SQL Exercises 17–25 & SQL Screenshot Verification.
+
+### Week 3 – Core Java (June 2, 2026 – June 4, 2026)
+- **June 2, 2026 (8:15 PM – 9:12 PM)**: Completed Core Java Exercises 1–10.
