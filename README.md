@@ -26,3 +26,4 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **June 2, 2026 (8:15 PM – 9:12 PM)**: Completed Core Java Exercises 1–10.
 - **June 2, 2026 (9:18 PM – 10:07 PM)**: Completed Core Java Exercises 11–20.
 - **June 3, 2026 (8:11 PM – 9:22 PM)**: Completed Core Java Exercises 21–30.
+- **June 3, 2026 (9:29 PM – 10:41 PM)**: Completed Core Java Exercises 31–41.
