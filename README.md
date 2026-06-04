@@ -27,3 +27,20 @@ This repository contains my progress and exercises completed during the 3-Week D
 - **June 2, 2026 (9:18 PM – 10:07 PM)**: Completed Core Java Exercises 11–20.
 - **June 3, 2026 (8:11 PM – 9:22 PM)**: Completed Core Java Exercises 21–30.
 - **June 3, 2026 (9:29 PM – 10:41 PM)**: Completed Core Java Exercises 31–41.
+- **June 4, 2026**: Final Review, Screenshot Verification, README Verification, Repository Structure Review, and Assessment Preparation.
+
+## Repository Structure
+
+```
+MODULE-1/
+├── HTML5/
+├── CSS/
+├── JAVASCRIPT/
+└── BOOTSTRAP/
+
+MODULE-2/
+└── SQL/
+
+MODULE-3/
+└── JAVA/
+```
